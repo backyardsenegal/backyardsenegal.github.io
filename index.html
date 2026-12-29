@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backyard Senegal · Aanmelden</title>
+<meta name="description" content="Zaterdag 6 februari 2027, start om 08:00 uur in Zuid-Beijerland. Elk uur een ronde van 6,7 km voor het Beersheba-project in Senegal.">
+<meta property="og:title" content="Backyard Senegal">
+<meta property="og:description" content="Zaterdag 6 februari 2027 in Zuid-Beijerland. Elk uur een ronde van 6,7 km voor het Beersheba-project in Senegal.">
+<meta property="og:image" content="https://backyardsenegal.github.io/kippen.jpg">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6b800">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--inkt:#10231b;--groen:#00853f;--geel:#f6b800;--rood:#c4211a;--lijn:#c9d0cc;--grijs:#4d5d55}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--inkt);background:#fff;line-height:1.45;font-size:17px}
+.b{max-width:560px;margin:0 auto;padding:0 22px}
+header{background:var(--geel);padding:26px 0 24px}
+h1{font-weight:800;font-size:clamp(54px,17vw,84px);line-height:.82;letter-spacing:-.045em;margin-left:-3px}
+header b{display:block;font-size:21px;line-height:1.2;margin-top:24px}
+header p{margin-top:8px}
+.foto{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+main.b{padding:24px 22px 40px}
+h2{font-size:23px;line-height:1.15;letter-spacing:-.015em;margin:30px 0 12px}
+.keus{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:2px solid var(--inkt);cursor:pointer}
+.keus:last-of-type{border-bottom:2px solid var(--inkt)}
+.keus input{width:24px;height:24px;margin-top:5px;accent-color:var(--groen);flex:none}
+.keus strong{display:block;font-size:30px;line-height:1.05;letter-spacing:-.03em;color:var(--groen)}
+label.v{display:block;font-weight:700;margin:18px 0 6px}
+input[type=text],input[type=tel],input[type=number]{width:100%;font:inherit;padding:13px 14px;border:2px solid var(--inkt);border-radius:0;background:#fff;color:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--geel);outline-offset:2px}
+.fout{color:var(--rood);font-weight:600;margin-top:8px}
+button,.knop{display:block;width:100%;margin-top:24px;padding:17px;font:inherit;font-weight:800;font-size:19px;text-align:center;border:0;background:var(--groen);color:#fff;cursor:pointer;text-decoration:none}
+.licht{background:var(--geel);color:var(--inkt);margin-top:10px}
+.klein{color:var(--grijs);font-size:15px;margin-top:12px}
+.link{padding:14px;background:#f1f3f2;overflow-wrap:anywhere;font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="b">
+  <h1>Backyard<br>Senegal</h1>
+  <b>Zaterdag 6 februari 2027<br>Start om 08:00 uur</b>
+  <p>Dijkgraaf van der Lindenpad, <span style="white-space:nowrap">Zuid-Beijerland</span></p>
+</div></header>
+<img class="foto" src="kippen.jpg" width="1021" height="574" alt="Bezoek bij de kippenren van het Beersheba-project in Senegal">
+<main class="b">
+
+  <section id="loper">
+    <p>Elk heel uur start er een ronde van 6,7 km, tot er één loper overblijft. Het geld gaat naar het Beersheba-project in Senegal, waar we in maart met 25 man gaan helpen.</p>
+    <form id="form" novalidate>
+      <h2>Hoe wil je meedoen?</h2>
+      <label class="keus"><input type="radio" name="keus" value="75" checked><span><strong>€ 75</strong>Ik betaal mijn startplek zelf.</span></label>
+      <label class="keus"><input type="radio" name="keus" value="200"><span><strong>€ 200</strong>Ik haal het op bij familie, vrienden en collega’s. Je krijgt meteen een eigen link om door te sturen.</span></label>
+      <label class="v" for="naam">Je naam</label>
+      <input type="text" id="naam" autocomplete="name" maxlength="60">
+      <label class="v" for="tel">Je telefoonnummer</label>
+      <input type="tel" id="tel" autocomplete="tel" maxlength="20">
+      <p class="klein">Dan kunnen we je in de groepsapp zetten.</p>
+      <p class="fout" id="fout" role="alert" hidden></p>
+      <button id="knop">Aanmelden en € 75 betalen</button>
+      <p class="klein" id="uitleg">Je betaalt met iDEAL op de betaalpagina van bunq.</p>
+    </form>
+  </section>
+
+  <section id="klaar" hidden>
+    <h2 id="klaarkop" tabindex="-1"></h2>
+    <p>Dit is jouw eigen link. Wie erop klikt, betaalt aan het Beersheba-project en jouw naam staat er automatisch bij. Zo zien wij wat jij hebt opgehaald.</p>
+    <p class="link" id="eigen" style="margin-top:16px"></p>
+    <a class="knop" id="app" target="_blank" rel="noopener">Doorsturen via WhatsApp</a>
+    <button type="button" class="licht" id="kopie">Link kopiëren</button>
+  </section>
+
+  <section id="steun" hidden>
+    <h2 id="steunkop"></h2>
+    <p id="steuntekst"></p>
+    <form id="gift" novalidate>
+      <label class="v" for="bedrag">Bedrag in euro</label>
+      <input type="number" id="bedrag" inputmode="numeric" min="1" step="1" value="25">
+      <label class="v" for="gever">Je naam</label>
+      <input type="text" id="gever" autocomplete="name" maxlength="60">
+      <p class="fout" id="giftfout" role="alert" hidden></p>
+      <button id="giftknop">€ 25 geven</button>
+      <p class="klein">Je betaalt met iDEAL op de betaalpagina van bunq.</p>
+    </form>
+  </section>
+</main>
+<script>
+const BUNQ='https://bunq.me/ReisNaarSenegal2027';
+const PAGINA='https://backyardsenegal.github.io/';
+// Google Formulier achter de deelnemerslijst. Nog aanmaken; zolang LIJST leeg is kan niemand zich aanmelden.
+const LIJST='';
+const VELD={naam:'',tel:'',keus:''};
+const $=id=>document.getElementById(id), schoon=s=>s.trim().replace(/\s+/g,' ');
+const naarBunq=(b,t)=>{location.href=`${BUNQ}/${b}/${encodeURIComponent(t.slice(0,140))}`};
+const fout=(el,t)=>{el.textContent=t;el.hidden=!t};
+const voor=schoon(new URLSearchParams(location.search).get('voor')||'').slice(0,60);
+
+if(voor){
+  $('loper').hidden=true;$('steun').hidden=false;
+  $('steunkop').textContent=`Steun ${voor}`;
+  $('steuntekst').textContent=`${voor} loopt op 6 februari mee met Backyard Senegal, elk uur een ronde van 6,7 km. Met jouw bijdrage help je mee aan het Beersheba-project in Senegal.`;
+}
+const kies=()=>{const eigen=$('form').keus.value==='75';
+  $('knop').textContent=eigen?'Aanmelden en € 75 betalen':'Aanmelden en mijn link maken';
+  $('uitleg').hidden=!eigen};
+$('form').addEventListener('change',kies);kies();
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const naam=schoon($('naam').value),tel=schoon($('tel').value),keus=$('form').keus.value;
+  if(!naam){fout($('fout'),'Vul je naam in.');$('naam').focus();return}
+  if(tel.replace(/\D/g,'').length<10){fout($('fout'),'Vul je telefoonnummer in, met alle cijfers.');$('tel').focus();return}
+  if(!LIJST){fout($('fout'),'Aanmelden kan nog niet, deze pagina is nog niet open.');return}
+  fout($('fout'),'');$('knop').disabled=true;
+  try{await fetch(LIJST,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({[VELD.naam]:naam,[VELD.tel]:tel,[VELD.keus]:keus})})}
+  catch(_){$('knop').disabled=false;fout($('fout'),'Het aanmelden lukte niet. Kijk of je internet hebt en probeer het nog een keer.');return}
+  if(keus==='75')return naarBunq(75,`Backyard startplek: ${naam}`);
+  const url=`${PAGINA}?voor=${encodeURIComponent(naam)}`;
+  $('loper').hidden=true;$('klaar').hidden=false;
+  $('klaarkop').textContent=`Je bent aangemeld, ${naam.split(' ')[0]}`;
+  $('eigen').textContent=url;
+  $('app').href='https://wa.me/?text='+encodeURIComponent(`Op zaterdag 6 februari loop ik mee met Backyard Senegal: elk uur een ronde van 6,7 km, zo lang als ik het volhoud. Ik wil € 200 ophalen voor het Beersheba-project in Senegal. Help je mee? ${url}`);
+  $('klaarkop').focus();scrollTo(0,$('klaar').offsetTop-20);
+});
+$('kopie').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('eigen').textContent);$('kopie').textContent='Link gekopieerd'}catch(_){getSelection().selectAllChildren($('eigen'))}});
+$('bedrag').addEventListener('input',()=>{const b=Math.round(+$('bedrag').value);$('giftknop').textContent=b>0?`€ ${b} geven`:'Geven'});
+$('gift').addEventListener('submit',e=>{
+  e.preventDefault();const b=Math.round(+$('bedrag').value),g=schoon($('gever').value);
+  if(!(b>=1)){fout($('giftfout'),'Vul een bedrag van minimaal € 1 in.');$('bedrag').focus();return}
+  if(!g){fout($('giftfout'),`Vul je naam in, dan ziet ${voor} van wie het komt.`);$('gever').focus();return}
+  naarBunq(b,`Backyard voor ${voor}, van ${g}`);
+});
+</script>
+</body>
+</html>
