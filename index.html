@@ -90,9 +90,9 @@ button,.knop{display:block;width:100%;margin-top:24px;padding:17px;font:inherit;
 <script>
 const BUNQ='https://bunq.me/ReisNaarSenegal2027';
 const PAGINA='https://backyardsenegal.github.io/';
-// Google Formulier achter de deelnemerslijst. Nog aanmaken; zolang LIJST leeg is kan niemand zich aanmelden.
-const LIJST='';
-const VELD={naam:'',tel:'',keus:''};
+// Google Formulier achter de deelnemerslijst.
+const LIJST='https://docs.google.com/forms/d/e/1FAIpQLSf6tjkaAtxpmxeba5BRckLTKQkSbjT5h2fp5sPRiXruekUT7g/formResponse';
+const VELD={naam:'entry.571234709',tel:'entry.857311098',keus:'entry.319865852'};
 const $=id=>document.getElementById(id), schoon=s=>s.trim().replace(/\s+/g,' ');
 const naarBunq=(b,t)=>{location.href=`${BUNQ}/${b}/${encodeURIComponent(t.slice(0,140))}`};
 const fout=(el,t)=>{el.textContent=t;el.hidden=!t};
