@@ -35,6 +35,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 button,.knop{display:block;width:100%;margin-top:24px;padding:17px;font:inherit;font-weight:800;font-size:19px;text-align:center;border:0;background:var(--groen);color:#fff;cursor:pointer;text-decoration:none}
 .licht{background:var(--geel);color:var(--inkt);margin-top:10px}
 .klein{color:var(--grijs);font-size:15px;margin-top:12px}
+main p a{color:var(--groen);font-weight:700}
 .link{padding:14px;background:#f1f3f2;overflow-wrap:anywhere;font-weight:600}
 [hidden]{display:none!important}
 </style>
@@ -63,6 +64,7 @@ button,.knop{display:block;width:100%;margin-top:24px;padding:17px;font:inherit;
       <button id="knop">Aanmelden en € 75 betalen</button>
       <p class="klein" id="uitleg">Je betaalt met iDEAL op de betaalpagina van bunq.</p>
     </form>
+    <p style="margin-top:30px">Wil je niet lopen maar wel geven? <a href="sponsor/">Word dan sponsor</a>.</p>
   </section>
 
   <section id="klaar" hidden>
@@ -85,6 +87,7 @@ button,.knop{display:block;width:100%;margin-top:24px;padding:17px;font:inherit;
       <button id="giftknop">€ 25 geven</button>
       <p class="klein">Je betaalt met iDEAL op de betaalpagina van bunq.</p>
     </form>
+    <p style="margin-top:30px">Je kunt ook <a id="perronde" href="sponsor/">een bedrag per ronde geven</a>.</p>
   </section>
 </main>
 <script>
@@ -100,7 +103,7 @@ const voor=schoon(new URLSearchParams(location.search).get('voor')||'').slice(0,
 
 if(voor){
   $('loper').hidden=true;$('steun').hidden=false;
-  $('steunkop').textContent=`Steun ${voor}`;
+  $('steunkop').textContent=`Steun ${voor}`;$('perronde').href=`sponsor/?voor=${encodeURIComponent(voor)}`;
   $('steuntekst').textContent=`${voor} loopt op 6 februari mee met Backyard Senegal, elk uur een ronde van 6,7 km. Met jouw bijdrage help je mee aan het Beersheba-project in Senegal.`;
 }
 const kies=()=>{const eigen=$('form').keus.value==='75';
